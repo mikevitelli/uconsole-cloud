@@ -184,6 +184,7 @@ export function RepoLinker({ content }: RepoLinkerProps) {
             value={repoName}
             onChange={(e) => setRepoName(e.target.value.replace(/[^a-zA-Z0-9_.-]/g, ""))}
             placeholder="uconsole"
+            aria-label="New repository name"
             className="flex-1 bg-background border border-border rounded-lg px-3 py-2 text-sm font-mono text-foreground placeholder:text-dim focus:outline-none focus:border-accent"
           />
         </div>
@@ -219,6 +220,7 @@ export function RepoLinker({ content }: RepoLinkerProps) {
     <form onSubmit={handleLink}>
       {repos.length > 0 ? (
         <select
+          aria-label="Repository to link"
           value={repo}
           onChange={(e) => setRepo(e.target.value)}
           className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground focus:outline-none focus:border-accent"
@@ -238,6 +240,7 @@ export function RepoLinker({ content }: RepoLinkerProps) {
           value={repo}
           onChange={(e) => setRepo(e.target.value)}
           placeholder={content?.placeholder ?? "owner/repo"}
+          aria-label="Repository to link, as owner/repo"
           className="w-full bg-background border border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder:text-dim focus:outline-none focus:border-accent"
         />
       )}

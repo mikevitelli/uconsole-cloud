@@ -328,3 +328,28 @@ def test_no_hardcoded_home_directories_in_device_source():
         "hardcoded home directory in shipped source; use os.path.expanduser "
         "or an env override:\n  " + "\n  ".join(offenders)
     )
+
+
+# ── 2026-12 compliance sweep: no shared CA certificate in the package ─────
+
+
+def test_webdash_serves_the_device_cert_not_a_bundled_one():
+    """/uconsole.crt must hand out the cert postinst generated on this device.
+    A cert committed to the tree ships to every install with CA:TRUE, and its key
+    lives only on the machine that made it, so a user who trusts it trusts that machine."""
+    src = _read("device/webdash/app.py")
+    route = re.search(r"@app\.route\('/uconsole\.crt'\)\s+def cert_download\(\):.*?\n\n", src, re.DOTALL)
+    assert route, "cert_download route missing"
+    assert "APP_DIR" not in route.group(0), "cert_download must not serve from the package directory"
+    assert "DEVICE_CERT" in route.group(0)
+    assert "'/etc/uconsole/ssl/uconsole.crt'" in src
+
+
+def test_no_certificate_or_key_committed_under_device():
+    """No PEM certificate or key files ship inside device/ (built into the .deb)."""
+    found = []
+    for root, _dirs, files in os.walk(os.path.join(REPO, "device")):
+        for name in files:
+            if name.endswith((".crt", ".pem", ".key", ".p12")):
+                found.append(os.path.relpath(os.path.join(root, name), REPO))
+    assert found == [], f"certificate or key files in device/: {found}"

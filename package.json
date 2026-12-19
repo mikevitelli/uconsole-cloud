@@ -1,6 +1,7 @@
 {
   "name": "uconsole-cloud",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "concurrently -n frontend,studio -c blue,green \"npm run dev -w @uconsole/frontend\" \"npm run dev -w @uconsole/studio\"",
     "build": "npm run build -w @uconsole/frontend && npm run build -w @uconsole/studio"

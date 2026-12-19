@@ -167,6 +167,19 @@ describe("API route auth guards", () => {
     });
   }
 
+  // A shared cache (Vercel's CDN) keys on the URL, not the session cookie. With s-maxage, one
+  // user's private repo files or device status could be served to the next user on the same URL.
+  for (const route of API_ROUTES) {
+    it(`${route} should never let a shared cache keep its response`, async () => {
+      const fs = await import("fs");
+      const source = fs.readFileSync(route, "utf-8");
+      expect(source).not.toMatch(/s-maxage|stale-while-revalidate|public,/);
+      for (const m of source.matchAll(/"Cache-Control":\s*"([^"]+)"/g)) {
+        expect(m[1]).toMatch(/^(private|no-store)/);
+      }
+    });
+  }
+
   it("repos route should check accessToken via requireAuthWithToken", async () => {
     const fs = await import("fs");
     const source = fs.readFileSync(

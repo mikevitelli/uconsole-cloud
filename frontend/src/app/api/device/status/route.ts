@@ -23,7 +23,7 @@ export async function GET() {
     { online: result.isOnline, ageMinutes: result.ageMinutes, status: result.status },
     {
       headers: {
-        "Cache-Control": "s-maxage=30, stale-while-revalidate=120",
+        "Cache-Control": "private, max-age=30",
       },
     }
   );

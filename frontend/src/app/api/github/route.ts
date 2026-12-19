@@ -35,7 +35,7 @@ export async function GET(req: NextRequest) {
     status: res.status,
     headers: {
       "Content-Type": "application/json",
-      "Cache-Control": "s-maxage=60, stale-while-revalidate=300",
+      "Cache-Control": "private, max-age=60",
     },
   });
 }
