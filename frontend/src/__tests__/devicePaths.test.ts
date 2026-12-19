@@ -97,7 +97,9 @@ describe("webdash ALLOWED_SCRIPTS paths", () => {
   it("uses APP_DIR for static assets, not SCRIPTS_DIR", () => {
     expect(appPy).toContain("send_from_directory(APP_DIR, 'favicon.png'");
     expect(appPy).toContain("send_from_directory(APP_DIR, 'uConsole.gif'");
-    expect(appPy).toContain("send_from_directory(APP_DIR, 'uconsole.crt'");
+    // The cert comes from the device's own /etc/uconsole/ssl, never from APP_DIR.
+    expect(appPy).not.toContain("send_from_directory(APP_DIR, 'uconsole.crt'");
+    expect(appPy).toContain("DEVICE_CERT = os.environ.get('UCONSOLE_SSL_CERT', '/etc/uconsole/ssl/uconsole.crt')");
     expect(appPy).not.toMatch(
       /send_from_directory\(SCRIPTS_DIR,\s*'favicon/
     );

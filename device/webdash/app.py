@@ -405,9 +405,18 @@ def login_gif():
     return send_from_directory(APP_DIR, 'uConsole.gif', mimetype='image/gif')
 
 
+# The certificate nginx serves on this device, made by postinst on first install. Offer that one
+# for download, never a file shipped in the package: a cert shipped to every device would be one
+# whose key sits on the build machine, and trusting it would trust that machine.
+DEVICE_CERT = os.environ.get('UCONSOLE_SSL_CERT', '/etc/uconsole/ssl/uconsole.crt')
+
+
 @app.route('/uconsole.crt')
 def cert_download():
-    return send_from_directory(APP_DIR, 'uconsole.crt',
+    if not os.path.isfile(DEVICE_CERT):
+        return 'No certificate on this device yet', 404
+    return send_from_directory(os.path.dirname(DEVICE_CERT),
+                               os.path.basename(DEVICE_CERT),
                                mimetype='application/x-x509-ca-cert',
                                as_attachment=True)
 
