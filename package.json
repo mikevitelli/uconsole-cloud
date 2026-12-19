@@ -12,6 +12,6 @@
   },
   "devDependencies": {
     "concurrently": "^9.2.1",
-    "next": "^16.2.6"
+    "next": "^16.5.3"
   }
 }
