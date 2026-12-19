@@ -44,7 +44,7 @@ export async function GET(req: NextRequest) {
     status: 200,
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "s-maxage=60, stale-while-revalidate=300",
+      "Cache-Control": "private, max-age=60",
     },
   });
 }
