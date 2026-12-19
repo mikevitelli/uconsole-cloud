@@ -79,6 +79,7 @@ export function DeviceCodeForm() {
         value={code}
         onChange={(e) => handleChange(e.target.value)}
         placeholder="AB12-CD34"
+        aria-label="Code shown on your device"
         maxLength={9}
         autoComplete="off"
         autoFocus
