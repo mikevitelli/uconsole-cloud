@@ -230,7 +230,9 @@ def _read_conf(path):
 def _write_conf(path, d):
     """Write dict as key=value config file."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, 'w') as f:
+    fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    os.fchmod(fd, 0o600)  # also tightens files that already exist
+    with os.fdopen(fd, 'w') as f:
         for k, v in d.items():
             f.write(f"{k}={v}\n")
 
